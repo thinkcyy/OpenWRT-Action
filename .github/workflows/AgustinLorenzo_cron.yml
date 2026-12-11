@@ -7,7 +7,7 @@ on:
 
 env:
   OP_REPO: AgustinLorenzo/openwrt
-  REPO_BRANCH: main_nss
+  REPO_BRANCH: main_nss_wifi_julius
   REPO_TYPE: zhKong
   CKOUTPATH: ckout
   
