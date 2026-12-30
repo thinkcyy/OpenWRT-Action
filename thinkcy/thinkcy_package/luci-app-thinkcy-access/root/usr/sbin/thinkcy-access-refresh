@@ -63,7 +63,7 @@ get_known_macs)
 
         if ! uci get firewall."$SECTION_NAME" >/dev/null 2>&1; then
             uci set firewall."$SECTION_NAME"=rule
-            uci set firewall."$SECTION_NAME".name="Thinkcy_Block_$MAC"
+            uci set firewall."$SECTION_NAME".name="thinkcy_block_$MAC"
             uci set firewall."$SECTION_NAME".src='lan'
             uci set firewall."$SECTION_NAME".dest='wan'
             uci set firewall."$SECTION_NAME".src_mac="$MAC"
@@ -116,6 +116,7 @@ get_known_macs)
         $0 add_block "$MAC"
         init_nft_set
         nft add element $TABLE $SET_NAME "{ $MAC timeout ${MINUTES}m }"
+        logger -t thinkcy-access 临时放行：$MAC $MINUTES分钟
         ;;
 
     revoke_temp)
